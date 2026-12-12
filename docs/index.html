@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101615">
+<meta name="description" content="Search Teamfight Tactics items, champions, team compositions and positioning with a free Windows overlay.">
+<title>PoggyTFT for Windows</title>
+<style>
+@font-face{font-family:Inter;src:url(Inter.ttf);font-display:swap}
+@font-face{font-family:Barlow;src:url(BarlowSemiCondensed-Bold.ttf);font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 8%,#203b33,transparent 53%),#101615;color:#f4f2e9;font:1rem/1.55 Inter,system-ui,sans-serif}
+main{margin:auto;max-width:42rem;min-height:100svh;padding:clamp(2rem,7vh,6rem) 1.5rem 2rem;display:flex;flex-direction:column;justify-content:center}
+header{text-align:center}
+h1{font:700 clamp(4rem,13vw,6.5rem)/1 Barlow,sans-serif;margin:.5rem 0 .9rem;letter-spacing:-.035em}
+span{color:#eac178}
+p{color:#c7d4cd;margin:0 auto;max-width:32rem;text-wrap:pretty}
+.board{width:13rem;max-width:75%;display:block;margin:auto}
+a{display:inline-flex;align-items:center;gap:.7rem;font-weight:700;padding:.85rem 1.4rem;color:#101615;background:#eac178;text-decoration:none;border-radius:.45rem;margin:1.65rem 0 .7rem;justify-content:center}
+a:hover{background:#f7d799}
+a:focus-visible{outline:3px solid #9cdbbd;outline-offset:5px}
+small,footer{display:block;color:#a9b6ad;font-size:.8rem}
+dl{margin:2.6rem 0 1.6rem}
+div{border-top:1px solid #33423a;padding:1rem 0;display:grid;grid-template-columns:9.5rem 1fr;gap:1rem}
+dt{font-weight:650;color:#9cdbbd}
+dd{margin:0;font-size:.93rem;color:#ced9d2}
+footer{border-top:1px solid #33423a;padding-top:1.3rem;font-size:.75rem}
+@media(max-width:33rem){div{grid-template-columns:1fr;gap:.3rem}dl{margin:1.9rem 0 .6rem}a{width:100%}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<svg class="board" viewBox="0 0 242 79" aria-hidden="true">
+<defs>
+<path id="tile" d="M0 -19 16.45 -9.5V9.5L0 19-16.45 9.5V-9.5Z"/>
+<path id="star" d="M0-11 3-3 11 0 3 3 0 11-3 3-11 0-3-3Z"/>
+</defs>
+<g stroke="#527063" fill="#1b2a24">
+<use href="#tile" x="26" y="39" opacity=".4"/><use href="#tile" x="216" y="39" opacity=".4"/>
+<use href="#tile" x="64" y="39"/><use href="#tile" x="178" y="39"/>
+<use href="#tile" x="83" y="69" opacity=".25"/><use href="#tile" x="159" y="69" opacity=".25"/>
+<use href="#tile" x="83" y="9" opacity=".25"/><use href="#tile" x="159" y="9" opacity=".25"/>
+<use href="#tile" x="102" y="39" fill="#2d5045" stroke="#9cdbbd"/>
+<use href="#tile" x="140" y="39" fill="#473e2c" stroke="#eac178"/>
+</g>
+<use href="#star" x="102" y="39" fill="#9cdbbd"/><use href="#star" x="140" y="39" fill="#eac178"/>
+</svg>
+<h1>Poggy<span>TFT</span></h1>
+<p>A free Teamfight Tactics overlay for Windows. Search item holders, compare lineups and see where each champion goes.</p>
+<a href="https://github.com/PogChan/PoggyTFT-Downloads/releases"><svg width="19" height="19" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 1h8v8H1zm10 0h8v8h-8zM1 11h8v8H1zm10 0h8v8h-8z"/></svg>Windows releases</a>
+<small>64-bit Windows · Free · Unsigned installer</small>
+</header>
+<dl>
+<div><dt>Open search</dt><dd>Launch PoggyTFT from Start. Press <strong>Alt+Q</strong> to show or hide the overlay. Try searching for <strong>Giant Slayer</strong> to compare holders.</dd></div>
+<div><dt>Explore a board</dt><dd>Search for <strong>Juggernaut Trickshots</strong>. Choose a flex pick to see how the lineup and trait counts change.</dd></div>
+<div><dt>Get updates</dt><dd>Updates download automatically. Select <strong>Quit PoggyTFT</strong> in the system tray to install a ready update, then reopen it from Start.</dd></div>
+</dl>
+<footer>PoggyTFT uses manual searches. It does not capture your screen or read game memory. This independent fan project is not endorsed by Riot Games.</footer>
+</main>
+</body>
+</html>
