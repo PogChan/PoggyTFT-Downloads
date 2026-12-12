@@ -36,8 +36,11 @@ def check_asset(release, tag, sha, size):
     name = f"PoggyTFT-Setup-x64-{tag[1:]}.msi"
     require(asset["state"] == "uploaded" and asset["name"] == name and asset["size"] == size
             and asset["digest"] == "sha256:" + sha, "The installer differs from the tested build")
-    require(asset["browser_download_url"] == f"https://github.com/{REPO}/releases/download/{tag}/{name}",
-            "Unexpected asset address")
+    # The draft's temporary browser link uses an untagged ID. Fetch its bytes
+    # only by numeric asset ID through GitHub. Enforce the updater URL once live.
+    if not release["draft"]:
+        require(asset["browser_download_url"] == f"https://github.com/{REPO}/releases/download/{tag}/{name}",
+                "Unexpected public asset address")
     return asset
 
 

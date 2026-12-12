@@ -34,9 +34,15 @@ class PublishTests(unittest.TestCase):
 
     def test_check_never_publishes(self):
         self.env["GITHUB_REF"] = "refs/heads/main"
+        self.asset["browser_download_url"] = "https://github.com/example/releases/download/untagged-123/example.msi"
         release.run(self.candidate, False, self.env)
-        self.download.assert_called_once()
+        self.assertEqual(self.download.call_args.args[0][2], f"repos/{release.REPO}/releases/assets/4")
         self.reject()
+
+    def test_public_asset_must_have_the_updater_address(self):
+        self.asset["browser_download_url"] = "https://github.com/example/releases/download/untagged-123/example.msi"
+        with self.assertRaisesRegex(ValueError, "public asset address"):
+            release.check_asset(dict(self.draft, draft=False), "v1.2.7", self.candidate["sha256"], 3)
 
     def reject(self):
         with self.assertRaises(ValueError):
