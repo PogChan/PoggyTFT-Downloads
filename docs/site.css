@@ -46,7 +46,7 @@ button{background:none;border:0;padding:0}
 .download:hover{filter:brightness(1.1)}
 .gallery{min-width:0}
 .views,.views a,button:not([hidden]),dialog form{display:flex;align-items:center}
-.views{gap:clamp(1rem,3vw,3rem);margin-bottom:.9rem}
+.views{gap:clamp(.75rem,2.4vw,2.5rem);margin-bottom:.9rem}
 .views a,button{
   min-height:44px;justify-content:center;gap:.55em;color:#c5cce3;
   font-size:clamp(.87rem,1.15vw,1.05rem);font-weight:600;
@@ -102,7 +102,7 @@ dialog form{gap:1rem;justify-content:flex-end;margin:.35rem}
   .crest{max-width:12rem}
   h1{font-size:clamp(4rem,15vw,5.5rem)}
   header p{margin:1rem auto 1.5rem}
-  .views{gap:5%;margin-bottom:.6rem}
+  .views{gap:3%;margin-bottom:.6rem}
   .guide{gap:1.25rem;padding:1.7rem 0}
   h2{margin-bottom:.35rem}
 }
