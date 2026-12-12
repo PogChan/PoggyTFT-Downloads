@@ -1,83 +1,93 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101615">
-<meta name="description" content="Search Teamfight Tactics items, champions, team compositions and positioning with a free Windows overlay.">
-<title>PoggyTFT for Windows</title>
-<style>
-@font-face{font-family:Inter;src:url(Inter.ttf);font-display:swap}
-@font-face{font-family:Barlow;src:url(BarlowSemiCondensed-Bold.ttf);font-weight:700;font-display:swap}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 50% 8%,#203b33,transparent 53%),#101615;color:#f4f2e9;font:1rem/1.55 Inter,system-ui,sans-serif}
-main{margin:auto;max-width:42rem;min-height:100svh;padding:clamp(2rem,7vh,6rem) 1.5rem 2rem;display:flex;flex-direction:column;justify-content:center}
-header{text-align:center}
-h1{font:700 clamp(4rem,13vw,6.5rem)/1 Barlow,sans-serif;margin:.5rem 0 .9rem;letter-spacing:-.035em}
-span{color:#eac178}
-p{color:#c7d4cd;margin:0 auto;max-width:32rem;text-wrap:pretty}
-.board{width:13rem;max-width:75%;display:block;margin:auto}
-a{display:inline-flex;align-items:center;gap:.7rem;font-weight:700;padding:.85rem 1.4rem;color:#101615;background:#eac178;text-decoration:none;border-radius:.45rem;margin:1.65rem 0 .7rem;justify-content:center}
-a:hover{background:#f7d799}
-a:focus-visible{outline:3px solid #9cdbbd;outline-offset:5px}
-small,footer{display:block;color:#a9b6ad;font-size:.8rem}
-dl{margin:2.6rem 0 1.6rem}
-div{border-top:1px solid #33423a;padding:1rem 0;display:grid;grid-template-columns:9.5rem 1fr;gap:1rem}
-dt{font-weight:650;color:#9cdbbd}
-dd{margin:0;font-size:.93rem;color:#ced9d2}
-footer{border-top:1px solid #33423a;padding-top:1.3rem;font-size:.75rem}
-@media(max-width:33rem){div{grid-template-columns:1fr;gap:.3rem}dl{margin:1.9rem 0 .6rem}a{width:100%}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0e20">
+  <meta name="description" content="Search Teamfight Tactics items, champions, team compositions and positioning with a free Windows overlay.">
+  <title>PoggyTFT for Windows</title>
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
 </head>
 <body>
 <main>
-<header>
-<svg class="board" viewBox="0 0 242 79" aria-hidden="true">
-<defs>
-<path id="tile" d="M0 -19 16.45 -9.5V9.5L0 19-16.45 9.5V-9.5Z"/>
-<path id="star" d="M0-11 3-3 11 0 3 3 0 11-3 3-11 0-3-3Z"/>
-</defs>
-<g stroke="#527063" fill="#1b2a24">
-<use href="#tile" x="26" y="39" opacity=".4"/><use href="#tile" x="216" y="39" opacity=".4"/>
-<use href="#tile" x="64" y="39"/><use href="#tile" x="178" y="39"/>
-<use href="#tile" x="83" y="69" opacity=".25"/><use href="#tile" x="159" y="69" opacity=".25"/>
-<use href="#tile" x="83" y="9" opacity=".25"/><use href="#tile" x="159" y="9" opacity=".25"/>
-<use href="#tile" x="102" y="39" fill="#2d5045" stroke="#9cdbbd"/>
-<use href="#tile" x="140" y="39" fill="#473e2c" stroke="#eac178"/>
-</g>
-<use href="#star" x="102" y="39" fill="#9cdbbd"/><use href="#star" x="140" y="39" fill="#eac178"/>
-</svg>
-<h1>Poggy<span>TFT</span></h1>
-<p>A free Teamfight Tactics overlay for Windows. Search item holders, compare lineups and see where each champion goes.</p>
-<a href="https://github.com/PogChan/PoggyTFT-Downloads/releases/latest"><svg width="19" height="19" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 1h8v8H1zm10 0h8v8h-8zM1 11h8v8H1zm10 0h8v8h-8z"/></svg><strong>Get the Windows installer</strong></a>
-<small>64-bit Windows · Unsigned MSI</small>
-</header>
-<dl>
-<div><dt>Open search</dt><dd>Launch PoggyTFT from Start. Press <strong>Alt+Q</strong> to show or hide the overlay. Try searching for <strong>Giant Slayer</strong> to compare holders.</dd></div>
-<div><dt>Explore a board</dt><dd>Search for <strong>Juggernaut Trickshots</strong>. Choose a flex pick to see how the lineup and trait counts change.</dd></div>
-<div><dt>Get updates</dt><dd>Updates download automatically. Select <strong>Quit PoggyTFT</strong> in the system tray to install a ready update, then reopen it from Start.</dd></div>
-</dl>
-<footer>PoggyTFT does not capture your screen or read game memory.<br><br>
-PoggyTFT isn't endorsed by Riot Games and doesn't reflect the views of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games and its associated properties are trademarks or registered trademarks of Riot Games, Inc.</footer>
+  <header>
+    <svg class="crest" viewBox="0 0 360 104" aria-hidden="true">
+      <defs>
+        <g id="star">
+          <path fill="#ffc263" stroke="#ffecae" stroke-linejoin="round" stroke-width="2" d="M0-34 10-11 35-8 16 9 21 33 0 20-21 33-16 9-35-8-10-11Z"/>
+          <path fill="#fff4bf" d="M0-34V0L-10-11ZM-35-8 0 0-16 9ZM0 0 35-8 10-11Z"/>
+          <path fill="#cc742d" d="M0 0 16 9 21 33ZM0 0 0 20-21 33Z"/>
+          <path fill="#ffe89a" d="M0 0-21 33-16 9Z"/>
+        </g>
+        <g id="wing">
+          <path fill="#bc8d52" d="M0 55 71 58 76 64 38 61ZM40 67 78 69 83 74 64 73Z"/>
+          <path stroke="#ffd792" stroke-width="1.5" fill="none" d="M67 48 72 34 111 12 145 32M79 79 105 93 137 78"/>
+          <path fill="#ffe9ad" d="M57 25 59 34 66 36 59 38 57 47 55 38 48 36 55 34Z"/>
+          <use href="#star" transform="translate(109 56) rotate(-12) scale(.74)"/>
+        </g>
+      </defs>
+      <use href="#wing"/>
+      <use href="#wing" transform="translate(360) scale(-1 1)"/>
+      <use href="#star" transform="translate(180 42) scale(1.14)"/>
+    </svg>
+    <h1>Poggy<span>TFT</span></h1>
+    <p>A free Teamfight Tactics overlay. Find a lineup for your champions, check who can hold an item and try swaps on the board.</p>
+    <a class="download" href="https://github.com/PogChan/PoggyTFT-Downloads/releases/latest">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 1h8v8H1zm10 0h8v8h-8zM1 11h8v8H1zm10 0h8v8h-8z"/></svg>
+      <strong>Get the Windows installer</strong>
+    </a>
+    <small>64-bit Windows · Unsigned MSI</small>
+  </header>
+  <section class="gallery" aria-label="App screenshots">
+    <div class="views">
+      <a href="lineup.png" aria-current="true" data-alt="Jax and Seraphine with 6 Bodyguard, 2 EDM and recommended items in PoggyTFT">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1 4.5 2.6v5.2L12 11.4 7.5 8.8V3.6Zm-6 11 4.5 2.6v5.2L6 22.4l-4.5-2.6v-5.2Zm12 0 4.5 2.6v5.2L18 22.4l-4.5-2.6v-5.2Z"/></svg>
+        Lineups
+      </a>
+      <a href="holders.png" data-alt="Beach Pop Emblem holders with average placement, top 4 rates and team suggestions">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 4-6h12l4 6-10 12Zm0 0h20M12 21 8 9l4-6 4 6Z"/></svg>
+        Item holders
+      </a>
+      <a href="flex.png" data-alt="Juggernaut Trickshots board showing Gnar, Rell and the 4 Trickshot swap">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18l-5-5m5 15H3l5 5"/></svg>
+        Flex picks
+      </a>
+      <button type="button" class="expand" aria-label="Enlarge screenshot" title="Enlarge screenshot" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></svg>
+      </button>
+    </div>
+    <a class="preview" href="lineup.png">
+      <img src="lineup.png" alt="Jax and Seraphine with 6 Bodyguard, 2 EDM and recommended items in PoggyTFT" fetchpriority="high">
+    </a>
+  </section>
+  <section class="guide" aria-label="Using PoggyTFT">
+    <div>
+      <h2>Open the overlay</h2>
+      <p>Launch PoggyTFT from Start. Press <kbd>Alt</kbd> + <kbd>Q</kbd> to show or hide it.</p>
+    </div>
+    <div>
+      <h2>Search by name</h2>
+      <p>Try <strong>Giant Slayer</strong> to compare holders or <strong>Juggernaut Trickshots</strong> to explore a board.</p>
+    </div>
+    <div>
+      <h2>Apply updates</h2>
+      <p>Updates download automatically. Select <strong>Quit PoggyTFT</strong> in the system tray to install a ready update, then reopen from Start.</p>
+    </div>
+  </section>
 </main>
-<script>
-// Keep the GitHub release page as the fallback when the public API is unavailable.
-const download = document.querySelector('header a');
-const repository = 'PogChan/PoggyTFT-Downloads';
-fetch('https://api.github.com/repos/' + repository + '/releases/latest', {
-  credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(5000)
-}).then(response => response.ok ? response.json() : null).then(release => {
-  if (!release?.immutable || release.draft || release.prerelease || release.assets.length !== 1) return;
-  const tag = release.tag_name;
-  if (!/^v\d+\.\d+\.\d+$/.test(tag)) return;
-  const file = 'PoggyTFT-Setup-x64-' + tag.slice(1) + '.msi';
-  const url = 'https://github.com/' + repository + '/releases/download/' + tag + '/' + file;
-  const asset = release.assets[0];
-  if (asset.state !== 'uploaded' || asset.name !== file || asset.browser_download_url !== url) return;
-  download.href = url;
-  download.querySelector('strong').textContent = 'Download for Windows';
-  document.querySelector('small').textContent = tag + ' · 64-bit Windows · Unsigned MSI';
-}).catch(() => {});
-</script>
+<footer>
+  <p>PoggyTFT does not capture your screen or read game memory.</p>
+  PoggyTFT isn't endorsed by Riot Games and doesn't reflect the views of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games and its associated properties are trademarks or registered trademarks of Riot Games, Inc.
+</footer>
+<dialog aria-label="Enlarged screenshot">
+  <form method="dialog">
+    <button class="zoom" type="button" aria-pressed="false">Zoom in</button>
+    <button aria-label="Close screenshot" autofocus>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg>
+    </button>
+  </form>
+  <div class="viewport" tabindex="0"></div>
+</dialog>
 </body>
 </html>
