@@ -1,6 +1,8 @@
 # PoggyTFT for Windows
 
-PoggyTFT is a free, searchable Teamfight Tactics reference for 64-bit Windows. It’s in testing ahead of the first public release.
+PoggyTFT is a free, searchable Teamfight Tactics reference for 64-bit Windows.
+
+**[Download PoggyTFT for Windows](https://pogchan.github.io/PoggyTFT-Downloads/)**
 
 Press **Alt+Q** to open search. Look up a champion, item or emblem, then open a team composition to compare positions, items and trait breakpoints. You can switch between published lineups and try flex picks on the reference board.
 
@@ -8,7 +10,7 @@ You choose what to look up. PoggyTFT does not capture your screen, read game mem
 
 ## Installation and updates
 
-When the first [Windows release](https://github.com/PogChan/PoggyTFT-Downloads/releases) is available, download the **.msi** under Assets. The installer is unsigned, so Windows may display a publisher warning.
+Run the downloaded **.msi**. The installer is unsigned, so Windows may display a publisher warning. Find the version and file digest on the [latest release](https://github.com/PogChan/PoggyTFT-Downloads/releases/latest).
 
 Open **PoggyTFT** from Start. Updates download automatically. Select **Quit PoggyTFT** from the system tray to apply a ready update, then reopen the app. **Alt+Q** only hides the overlay.
 
