@@ -64,7 +64,11 @@ def run(candidate, publish, env):
         check_request(tag, env)
     releases = api("releases?per_page=100")
     matches = [r for r in releases if r["tag_name"] == tag]
-    require(len(matches) == 1, "Expected one draft with the requested tag")
+    if len(matches) != 1:
+        drafts = [r for r in releases if r["draft"]]
+        named = [r for r in drafts if r.get("name") == f"PoggyTFT {tag[1:]} for Windows"]
+        raise ValueError(f"Expected one release matching {tag}. Saw {len(drafts)} drafts, "
+                         f"{len(named)} with matching title and {sum(len(r['assets']) for r in named)} attached files.")
     release = matches[0]
     asset = check_asset(release, tag, sha, size)
     if not release["draft"]:
