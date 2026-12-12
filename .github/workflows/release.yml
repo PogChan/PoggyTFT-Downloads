@@ -1,0 +1,48 @@
+name: Check or ship the Windows installer
+on:
+  push:
+    branches: [main, 'ship/v*']
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Type the exact tag to publish the checked draft, or leave blank to verify only'
+        type: string
+        required: false
+
+permissions: {}
+concurrency:
+  group: poggytft-releases
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.repository == 'PogChan/PoggyTFT-Downloads' && github.event.repository.visibility == 'public' && !github.event.deleted
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest -v
+      - run: python3 release.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+  ship:
+    needs: check
+    if: >-
+      (github.event_name == 'push' && startsWith(github.ref, 'refs/heads/ship/v')) ||
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish != '')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - run: python3 release.py --publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REQUESTED_TAG: ${{ inputs.publish }}
