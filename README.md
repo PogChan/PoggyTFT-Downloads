@@ -4,7 +4,7 @@ PoggyTFT is a free, searchable Teamfight Tactics reference for 64-bit Windows.
 
 **[Download PoggyTFT for Windows](https://pogchan.github.io/PoggyTFT-Downloads/)**
 
-Press **Alt+Q** to search. Open a category like **Champions**, **Items** or **Augments** and click cards to add or remove picks. Your picks stay on the left as you switch categories. Click a name for details, **Back** to return to your search or **×** to remove a pick. Choose **All** to compare lineups.
+Open PoggyTFT from the desktop or Start menu. Press **Alt+Q** to search across all categories from any tab. Clear the search to return to that tab. Open a category like **Champions**, **Items** or **Augments** and click cards to add or remove picks. Your picks stay on the left as you switch categories. Click a name for details, **Back** to return to your search or **×** to remove a pick. Choose **All** to compare lineups.
 
 Open a team composition to compare positions, items and trait breakpoints. You can switch between published lineups and try flex picks on the reference board.
 
